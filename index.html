@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hotel KPI Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Hotel KPI Dashboard</h1>
+    <div class="period-selector">
+      <button class="active" data-period="monthly">月次</button>
+      <button data-period="weekly">週次</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="kpi-cards">
+      <div class="card">
+        <span class="card-label">稼働率 (OCC)</span>
+        <span class="card-value" id="occ-value">82.5%</span>
+        <span class="card-trend up">+3.2%</span>
+      </div>
+      <div class="card">
+        <span class="card-label">平均客室単価 (ADR)</span>
+        <span class="card-value" id="adr-value">¥12,800</span>
+        <span class="card-trend up">+5.1%</span>
+      </div>
+      <div class="card">
+        <span class="card-label">RevPAR</span>
+        <span class="card-value" id="revpar-value">¥10,560</span>
+        <span class="card-trend up">+8.4%</span>
+      </div>
+      <div class="card">
+        <span class="card-label">総売上</span>
+        <span class="card-value" id="revenue-value">¥15,840,000</span>
+        <span class="card-trend up">+6.7%</span>
+      </div>
+      <div class="card">
+        <span class="card-label">予約数</span>
+        <span class="card-value" id="bookings-value">1,238</span>
+        <span class="card-trend down">-1.2%</span>
+      </div>
+      <div class="card">
+        <span class="card-label">平均宿泊日数</span>
+        <span class="card-value" id="los-value">2.3泊</span>
+        <span class="card-trend up">+0.4</span>
+      </div>
+    </section>
+
+    <section class="charts-row">
+      <div class="chart-container">
+        <h2>月別 稼働率 & RevPAR</h2>
+        <canvas id="occRevparChart"></canvas>
+      </div>
+      <div class="chart-container">
+        <h2>売上推移</h2>
+        <canvas id="revenueChart"></canvas>
+      </div>
+    </section>
+
+    <section class="charts-row">
+      <div class="chart-container">
+        <h2>客室タイプ別 売上構成</h2>
+        <canvas id="roomTypeChart"></canvas>
+      </div>
+      <div class="chart-container">
+        <h2>予約チャネル別 比率</h2>
+        <canvas id="channelChart"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
